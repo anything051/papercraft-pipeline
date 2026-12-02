@@ -1,0 +1,22 @@
+# 忽略
+__pycache__/
+*.pyc
+.DS_Store
+.pipe-last-message.md
+
+# 项目产物（每次生成都是新的，不进版本库）
+projects/*/.run/
+projects/*/03-scene/lib/
+projects/*/03-scene/references/
+projects/*/03-scene/three.*.js
+projects/*/03-scene/harness.js
+projects/*/03-scene/preview.py
+projects/*/03-scene/_preview/
+projects/*/03-scene/_frames/
+projects/*/04-out/
+
+# 但保住每个项目的输入和中间产物，方便回看
+!projects/*/00-idea.md
+!projects/*/01-brief.md
+!projects/*/02-spec.md
+!projects/*/03-scene/scene.js

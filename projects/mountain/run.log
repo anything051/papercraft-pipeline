@@ -1,0 +1,6 @@
+{"at": "2026-12-02T12:21:44", "stage": "new", "msg": "项目建立", "slug": "mountain", "kind": "narrative", "duration": 15.0}
+{"at": "2026-12-02T12:26:13", "stage": "l1", "msg": "生成完成", "label": "brief", "provider": "CliProvider", "seconds": 154.1, "chars": 4605}
+{"at": "2026-12-02T12:28:42", "stage": "l1", "msg": "生成完成", "label": "brief", "provider": "CliProvider", "seconds": 114.0, "chars": 1588}
+{"at": "2026-12-02T12:34:47", "stage": "l2", "msg": "生成完成", "label": "spec", "provider": "CliProvider", "seconds": 363.4, "chars": 4964}
+{"at": "2026-12-02T12:36:22", "stage": "l4", "msg": "渲染结束", "returncode": 1, "cmd": "/opt/homebrew/Caskroom/miniconda/base/bin/python3 /Users/anything/Documents/papercraft-pipeline/vendor/papercraft/scripts/capture.py /Users/anything/Documents/papercraft-pipeline/projects/mountain/03-scene timeline=15,60 --size 1080p --out /Users/anything/Documents/papercraft-pipeline/projects/mountain/04-out"}
+{"at": "2026-12-02T12:37:31", "stage": "l4", "msg": "渲染结束", "returncode": 0, "cmd": "/opt/homebrew/Caskroom/miniconda/base/bin/python3 /Users/anything/Documents/papercraft-pipeline/vendor/papercraft/scripts/capture.py /Users/anything/Documents/papercraft-pipeline/projects/mountain/03-scene timeline=15,60 --size 1080p --out /Users/anything/Documents/papercraft-pipeline/projects/mountain/04-out"}

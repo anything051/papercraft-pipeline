@@ -1,0 +1,98 @@
+# papercraft-pipeline 配置
+# 每一段可以换执行器；改这里，不改代码。
+
+[default]
+# 没单独指定的阶段用这个
+provider = "cli:codex"
+
+# ─────────────────────────────────────────────────────────────
+# 四段流水线
+#   l1  想法   → 导演 brief      (纯文本)
+#   l2  brief  → 场景 SPEC       (YAML)
+#   l3  SPEC   → scene.js        (写代码，需要能改文件)
+#   l4  scene  → film.mp4        (本地脚本，无模型)
+# ─────────────────────────────────────────────────────────────
+
+[stage.l1]
+provider = "cli:codex"
+desc = "把一句话的想法变成导演 brief（17 节，11 节是冻结条款）"
+
+[stage.l2]
+provider = "cli:codex"
+desc = "把 brief 压成可执行的场景 SPEC（15 个字段，每个带'空着会怎样'）"
+
+[stage.l3]
+provider = "cli:codex"
+desc = "按 SPEC 写 scene.js —— 这一段必须能读写文件"
+
+[stage.l4]
+provider = "local"
+desc = "本地渲染：capture.py 出帧，ffmpeg 封装，measure.py 验收"
+
+# ─────────────────────────────────────────────────────────────
+# 执行器
+# ─────────────────────────────────────────────────────────────
+
+# ---- 本地订阅的 CLI（推荐：写代码用这些，不烧 token 额度）----
+
+[providers.claude]
+kind = "cli"
+bin  = "claude"
+# {prompt} 会被替换；其余参数原样传
+args      = ["-p", "{prompt}", "--output-format", "text"]
+# 需要写文件时追加的参数
+edit_args = ["--permission-mode", "acceptEdits"]
+# 有的 CLI 用 cwd 决定工作目录，有的用 -C 参数；这里是额外参数模板
+cwd_args  = []
+
+[providers.codex]
+kind = "cli"
+bin  = "codex"
+# -o 把最终回答写进文件：stdout 里全是过程日志，不能用
+result_flag = "-o"
+args      = ["exec", "--skip-git-repo-check", "{prompt}"]
+edit_args = ["-s", "workspace-write"]
+cwd_args  = ["-C", "{cwd}"]
+
+[providers.gemini]
+kind = "cli"
+bin  = "gemini"
+args      = ["-p", "{prompt}"]
+edit_args = ["--approval-mode", "auto_edit"]
+cwd_args  = []
+
+# ---- API（任何 OpenAI 兼容端点都行）----
+
+[providers.openai]
+kind    = "api"
+style   = "openai"
+base_url = "https://api.openai.com/v1"
+model   = "gpt-5.1"
+key_env = "OPENAI_API_KEY"
+
+[providers.deepseek]
+kind    = "api"
+style   = "openai"
+base_url = "https://api.deepseek.com/v1"
+model   = "deepseek-chat"
+key_env = "DEEPSEEK_API_KEY"
+
+[providers.moonshot]
+kind    = "api"
+style   = "openai"
+base_url = "https://api.moonshot.cn/v1"
+model   = "kimi-k2-turbo-preview"
+key_env = "MOONSHOT_API_KEY"
+
+[providers.anthropic]
+kind    = "api"
+style   = "anthropic"
+base_url = "https://api.anthropic.com/v1"
+model   = "claude-sonnet-4-5-20250929"
+key_env = "ANTHROPIC_API_KEY"
+max_tokens = 8192
+
+# ---- 人（把提示词贴到任意对话框，把结果存回来）----
+
+[providers.manual]
+kind = "manual"
